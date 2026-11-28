@@ -53,7 +53,7 @@ class Relays {
   ];
 
   List<String> recommendSearchRelays = [
-    'wss://relay.nostr.band/',
+    'wss://relay.ditto.pub/',
     'wss://search.nos.today/',
     'wss://relay.noswhere.com/',
     'wss://filter.nostr.wine/',
