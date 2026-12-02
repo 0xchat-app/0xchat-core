@@ -1018,7 +1018,7 @@ class Connect {
     final cmp = Completer<WebSocket>();
     try {
       _setConnectStatus(relay, ConnectStatus.connecting); // connecting
-      final socket = await _connectWsSetting(relay);
+      final socket = await WebSocket.connect(relay);
       if (!cmp.isCompleted) {
         cmp.complete(socket);
       }
@@ -1045,26 +1045,6 @@ class Connect {
       }
     }
     return cmp.future;
-  }
-
-  Future<WebSocket> _connectWsSetting(String relay) async {
-    String? host = Config.sharedInstance.hostConfig[relay];
-    if (host != null && host.isNotEmpty) {
-      relay = host;
-    }
-    // ProxySettings? settings = Config.sharedInstance.proxySettings;
-    // if (settings != null && settings.turnOnProxy) {
-    //   bool onionURI = relay.contains(".onion");
-    //   switch (settings.onionHostOption) {
-    //     case EOnionHostOption.no:
-    //       if (onionURI) return null;
-    //     case EOnionHostOption.required:
-    //       if (!onionURI) return null;
-    //     default:
-    //       break;
-    //   }
-    // }
-    return await WebSocket.connect(relay);
   }
 
   Future<void> _onDisconnected(String relay, RelayKind relayKind) async {

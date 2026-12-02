@@ -13,8 +13,9 @@ class Relays {
   // ALL relays list
   Map<String, RelayDBISAR> relays = {};
 
+  // relay.0xchat.com and groups.0xchat.com are shut down (the names no longer
+  // resolve), so none of these lists offers them any more.
   List<String> recommendGeneralRelays = [
-    'wss://relay.0xchat.com',
     'wss://yabu.me',
     'wss://relay.siamstr.com',
     'wss://relay.damus.io',
@@ -26,12 +27,10 @@ class Relays {
 
   List<String> recommendDMRelays = [
     'wss://auth.nostr1.com',
-    'wss://relay.0xchat.com',
     'wss://inbox.nostr.wine',
   ];
 
   List<String> recommendGroupRelays = [
-    'wss://groups.0xchat.com',
     'wss://relay.highlighter.com',
     'wss://relay.groups.nip29.com'
   ];
@@ -39,7 +38,6 @@ class Relays {
   List<String> recommendSecretChatRelays = [
     'wss://auth.nostr1.com',
     'wss://inbox.nostr.wine',
-    'wss://relay.0xchat.com'
   ];
 
   Future<void> init({String? circleRelay, ValueChanged<bool>? circleConnectCallback}) async {

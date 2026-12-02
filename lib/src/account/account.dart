@@ -274,7 +274,6 @@ class Account {
   /// Returns a map of shortcut names to full relay URLs
   static Map<String, String> getRelayShortcuts() {
     return {
-      '0xchat': 'wss://relay.0xchat.com',
       'damus': 'wss://relay.damus.io',
       'nos': 'wss://nos.lol',
       'primal': 'wss://relay.primal.net',
